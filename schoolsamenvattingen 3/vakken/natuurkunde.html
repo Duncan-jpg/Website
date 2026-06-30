@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natuurkunde — Samenvatting</title>
+<meta name="description" content="Samenvatting Natuurkunde voor de toetsweek.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>
+  // No-flash theme: apply saved theme before paint
+  (function(){
+    try{
+      var t=localStorage.getItem('theme');
+      if(!t){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+      if(t==='dark') document.documentElement.classList.add('dark');
+    }catch(e){}
+  })();
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left"><a href="../index.html" class="btn-ghost" aria-label="Terug naar menu"><span class="icon">←</span><span class="label">Menu</span></a></div>
+  <div class="topbar-right">
+    <button id="themeToggle" class="btn-ghost" type="button" aria-label="Schakel donker/licht">
+      <span class="icon">🌙</span><span class="label">Dark</span>
+    </button>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <div class="crumb">⚛️ Samenvatting</div>
+    <h1>Natuurkunde</h1>
+  </div>
+  <article class="content">
+<h1>Natuurkunde – Samenvatting Nova H1, H2, H3</h1>
+<p><span class="tag">4 VWO/Gym</span> Examenstof. Niet behandeld: §1.6, §2.5, §3.6, §3.7.</p>
+
+<div class="toc"><strong>Inhoud:</strong>
+<a href="#h1">H1 Beweging</a>
+<a href="#h2">H2 Krachten</a>
+<a href="#h3">H3 Energie</a>
+</div>
+
+<h2 id="h1">Hoofdstuk 1 – Beweging (§1.1 – §1.5)</h2>
+<h3>Grootheden en eenheden</h3>
+<ul>
+<li>Plaats x (m), tijd t (s), snelheid v (m/s), versnelling a (m/s²).</li>
+<li><b>Gemiddelde snelheid</b>: <code>v̄ = Δx/Δt</code>. <b>Momentane snelheid</b>: helling raaklijn in (t,x)-diagram.</li>
+<li><b>Versnelling</b>: <code>a = Δv/Δt</code>; helling in (t,v)-diagram. Oppervlakte onder (t,v) = afgelegde weg.</li>
+</ul>
+<h3>Eenparige en eenparig versnelde beweging</h3>
+<table><tr><th>Type</th><th>Formules</th></tr>
+<tr><td>EBR (v constant)</td><td><code>x = x₀ + v·t</code></td></tr>
+<tr><td>EVB (a constant)</td><td><code>v = v₀ + a·t</code><br><code>x = x₀ + v₀t + ½a·t²</code><br><code>v² = v₀² + 2a·Δx</code></td></tr>
+</table>
+<h3>Vrije val en valbeweging</h3>
+<ul>
+<li>Op aarde: <code>g ≈ 9,81 m/s²</code>, naar beneden. Vacuüm: alle voorwerpen vallen even snel.</li>
+<li>Met luchtweerstand: snelheid groeit tot <b>eindsnelheid</b> (F<sub>w,lucht</sub> = F<sub>zw</sub>).</li>
+</ul>
+<h3>Grafieken interpreteren</h3>
+<ul><li>(t,x) helling = v; (t,v) helling = a en oppervlak = Δx; (t,a) oppervlak = Δv.</li></ul>
+
+<h2 id="h2">Hoofdstuk 2 – Krachten (§2.1 – §2.4 + §2.6 indien)</h2>
+<h3>Kracht als vector</h3>
+<ul>
+<li>Eenheid: newton (N). Krachten optellen vectorieel (parallellogram/kop-staart).</li>
+<li><b>Resultante F<sub>res</sub></b>; ontbinden langs x- en y-as: <code>Fₓ = F·cos α</code>, <code>F_y = F·sin α</code>.</li>
+</ul>
+<h3>Soorten krachten</h3>
+<ul>
+<li><b>Zwaartekracht</b>: <code>F_zw = m·g</code>.</li>
+<li><b>Normaalkracht F_N</b>: loodrecht op oppervlak.</li>
+<li><b>Spankracht</b> in touw/veer. <b>Veerwet</b>: <code>F_veer = C · u</code> (Hooke).</li>
+<li><b>Wrijvingskracht</b>: tegengesteld aan beweging; <code>F_w,max = μ · F_N</code>.</li>
+<li><b>Luchtweerstand</b>: <code>F_w,lucht = ½·c_w·ρ·A·v²</code>.</li>
+</ul>
+<h3>Wetten van Newton</h3>
+<ol>
+<li><b>1e (traagheid)</b>: F_res = 0 ⇒ snelheid constant.</li>
+<li><b>2e</b>: <code>F_res = m · a</code>.</li>
+<li><b>3e (actie = −reactie)</b>: krachten op verschillende voorwerpen, gelijk en tegengesteld.</li>
+</ol>
+<h3>Evenwicht en toepassing</h3>
+<ul>
+<li><b>Statisch evenwicht</b>: ΣF = 0 én Σ moment = 0.</li>
+<li><b>Moment</b>: <code>M = F · r</code> (arm loodrecht). Hefboomwet voor evenwicht.</li>
+<li>Hellingvlak: ontbind F_zw evenwijdig (mg·sin α) en loodrecht (mg·cos α).</li>
+</ul>
+
+<h2 id="h3">Hoofdstuk 3 – Energie (§3.1 – §3.5)</h2>
+<h3>Arbeid en energie</h3>
+<ul>
+<li><b>Arbeid</b>: <code>W = F · s · cos α</code>, eenheid joule (J).</li>
+<li>Oppervlak onder (s,F)-grafiek = arbeid.</li>
+<li><b>Kinetische energie</b>: <code>E_k = ½·m·v²</code>.</li>
+<li><b>Zwaarte-energie</b>: <code>E_z = m·g·h</code>.</li>
+<li><b>Veerenergie</b>: <code>E_v = ½·C·u²</code>.</li>
+</ul>
+<h3>Wet van behoud van energie</h3>
+<ul>
+<li><code>E_voor + W_toegevoerd = E_na + E_verlies</code>.</li>
+<li>Zonder wrijving: <code>E_z + E_k</code> blijft constant (mechanische energie).</li>
+</ul>
+<h3>Vermogen en rendement</h3>
+<ul>
+<li><b>Vermogen</b>: <code>P = E/t = F·v</code>; eenheid watt (W).</li>
+<li><b>Rendement</b>: <code>η = E_nuttig / E_toegevoerd · 100%</code> (ook met P).</li>
+<li>Voor motoren/apparaten: nuttige energie vs. warmteverlies.</li>
+</ul>
+<h3>Energiesoorten en omzettingen</h3>
+<ul>
+<li>Chemisch, elektrisch, kern-, stralings-, thermische, mechanische energie.</li>
+<li><b>Stookwaarde</b>: <code>E = r_v · m</code> (brandstof) of <code>r_V · V</code>.</li>
+<li><b>Soortelijke warmte</b>: <code>Q = c · m · ΔT</code>.</li>
+</ul>
+
+<h2>Aandachtspunten / valkuilen</h2>
+<div class="card">
+<ul>
+<li>Reken altijd met SI-eenheden (m, kg, s, N, J, W) – zet km/h om naar m/s (÷3,6).</li>
+<li>Let bij grafieken op de oppervlakte-eenheden (bv. m/s × s = m).</li>
+<li>Bij vrije val zonder luchtweerstand is a = g, met luchtweerstand wordt a < g.</li>
+<li>Vergeet bij krachten geen enkele kracht (FBD tekenen!).</li>
+<li>Arbeid is 0 als kracht loodrecht op verplaatsing staat.</li>
+</ul></div>
+  </article>
+</main>
+<footer class="site">© Schoolsamenvattingen</footer>
+<script src="../script.js"></script>
+</body></html>

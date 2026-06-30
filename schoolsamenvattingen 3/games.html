@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pauze — Even spelen 🎮</title>
+<meta name="description" content="Neem een korte pauze en speel Snake, Pong of 2048.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  (function(){
+    try{
+      var t=localStorage.getItem('theme');
+      if(!t){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+      if(t==='dark') document.documentElement.classList.add('dark');
+    }catch(e){}
+  })();
+</script>
+<style>
+  .games-wrap{max-width:1000px;margin:0 auto;padding:32px 22px 80px;animation:fadeIn .5s ease both}
+  .games-head{text-align:center;margin:8px 0 28px}
+  .games-head .eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .games-head h1{font-family:'Fraunces',Georgia,serif;font-size:clamp(2rem,4vw,3rem);margin:.4rem 0 .4rem;line-height:1.1}
+  .games-head p{color:var(--muted);margin:0}
+  .tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px 0 22px}
+  .tab{appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--ink);
+    padding:10px 20px;border-radius:999px;cursor:pointer;font:inherit;font-weight:600;
+    transition:transform .2s ease,background .25s ease,border-color .25s ease}
+  .tab:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .tab.active{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+  .panel{display:none;animation:fadeUp .4s ease both}
+  .panel.active{display:block}
+  .game-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:22px;max-width:560px;margin:0 auto;text-align:center}
+  .game-card h2{font-family:'Fraunces',Georgia,serif;margin:0 0 4px;font-size:1.5rem}
+  .game-meta{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+  .score{display:flex;gap:18px;justify-content:center;margin-bottom:12px;color:var(--muted);font-weight:600}
+  .score b{color:var(--ink)}
+  canvas{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;touch-action:none;max-width:100%;display:block;margin:0 auto}
+  .controls{margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .controls .hint{color:var(--muted);font-size:.82rem;width:100%}
+  .overlay-msg{margin-top:10px;font-weight:600;color:var(--accent-2);min-height:1.2em}
+  /* 2048 */
+  #board2048{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:320px;max-width:100%;
+    margin:0 auto;background:var(--surface-2);padding:10px;border-radius:12px;border:1px solid var(--border)}
+  .cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;
+    font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:1.5rem;background:var(--bg);color:var(--ink);
+    transition:transform .08s ease}
+  .cell.pop{transform:scale(1.08)}
+  .cell[data-v="2"]{background:#EEE4DA;color:#776E65}
+  .cell[data-v="4"]{background:#EDE0C8;color:#776E65}
+  .cell[data-v="8"]{background:#F2B179;color:#fff}
+  .cell[data-v="16"]{background:#F59563;color:#fff}
+  .cell[data-v="32"]{background:#F67C5F;color:#fff}
+  .cell[data-v="64"]{background:#F65E3B;color:#fff}
+  .cell[data-v="128"]{background:#EDCF72;color:#fff;font-size:1.3rem}
+  .cell[data-v="256"]{background:#EDCC61;color:#fff;font-size:1.3rem}
+  .cell[data-v="512"]{background:#EDC850;color:#fff;font-size:1.3rem}
+  .cell[data-v="1024"]{background:#EDC53F;color:#fff;font-size:1.1rem}
+  .cell[data-v="2048"]{background:#EDC22E;color:#fff;font-size:1.1rem}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left"><a href="index.html" class="brand" style="text-decoration:none">Samenvattingen<span class="dot">.</span></a></div>
+  <div class="topbar-right">
+    <a href="index.html" class="btn-ghost" data-testid="back-home-link"><span class="icon">←</span><span class="label">Terug</span></a>
+    <button id="themeToggle" class="btn-ghost" type="button" aria-label="Schakel donker/licht">
+      <span class="icon">🌙</span><span class="label">Dark</span>
+    </button>
+  </div>
+</header>
+
+<main class="games-wrap">
+  <div class="games-head">
+    <p class="eyebrow">Even pauze · 🤫</p>
+    <h1>Speel een spelletje</h1>
+    <p>Neem een korte break tussen het leren door — kies je spel.</p>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-game="snake" data-testid="tab-snake">🐍 Snake</button>
+    <button class="tab" data-game="pong" data-testid="tab-pong">🏓 Pong</button>
+    <button class="tab" data-game="g2048" data-testid="tab-2048">🔢 2048</button>
+  </div>
+
+  <!-- SNAKE -->
+  <section class="panel active" id="panel-snake" data-testid="panel-snake">
+    <div class="game-card">
+      <h2>Snake</h2>
+      <div class="game-meta">Pijltjestoetsen of WASD · op mobiel: veeg</div>
+      <div class="score"><span>Score: <b id="snakeScore">0</b></span><span>Hoogste: <b id="snakeBest">0</b></span></div>
+      <canvas id="snakeCanvas" width="360" height="360"></canvas>
+      <div class="overlay-msg" id="snakeMsg"></div>
+      <div class="controls">
+        <button class="tab" id="snakeStart" data-testid="snake-start">Start / Opnieuw</button>
+        <span class="hint">Eet de appels, raak jezelf of de muur niet.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PONG -->
+  <section class="panel" id="panel-pong" data-testid="panel-pong">
+    <div class="game-card">
+      <h2>Pong</h2>
+      <div class="game-meta">Beweeg met pijltjes ↑ ↓, W/S of de muis · eerste bij 7 wint</div>
+      <div class="score"><span>Jij: <b id="pongYou">0</b></span><span>CPU: <b id="pongCpu">0</b></span></div>
+      <canvas id="pongCanvas" width="480" height="320"></canvas>
+      <div class="overlay-msg" id="pongMsg"></div>
+      <div class="controls">
+        <button class="tab" id="pongStart" data-testid="pong-start">Start / Opnieuw</button>
+        <span class="hint">Houd de bal in het spel en versla de computer.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2048 -->
+  <section class="panel" id="panel-g2048" data-testid="panel-2048">
+    <div class="game-card">
+      <h2>2048</h2>
+      <div class="game-meta">Pijltjestoetsen of WASD · op mobiel: veeg</div>
+      <div class="score"><span>Score: <b id="s2048">0</b></span><span>Hoogste: <b id="best2048">0</b></span></div>
+      <div id="board2048"></div>
+      <div class="overlay-msg" id="msg2048"></div>
+      <div class="controls">
+        <button class="tab" id="start2048" data-testid="g2048-start">Nieuw spel</button>
+        <span class="hint">Voeg gelijke tegels samen tot je 2048 bereikt.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">© Schoolsamenvattingen · even pauze, daarna weer leren 💪</footer>
+
+<script src="script.js"></script>
+<script>
+/* ===== Tabs ===== */
+(function(){
+  const tabs=document.querySelectorAll('.tab[data-game]');
+  const panels={snake:document.getElementById('panel-snake'),pong:document.getElementById('panel-pong'),g2048:document.getElementById('panel-g2048')};
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    Object.values(panels).forEach(p=>p.classList.remove('active'));
+    panels[t.dataset.game].classList.add('active');
+  }));
+})();
+
+/* ===== SNAKE ===== */
+(function(){
+  const cv=document.getElementById('snakeCanvas'),ctx=cv.getContext('2d');
+  const N=18,S=cv.width/N;
+  let snake,dir,nextDir,food,score,best=+(localStorage.getItem('snakeBest')||0),loop=null,alive=false;
+  const scoreEl=document.getElementById('snakeScore'),bestEl=document.getElementById('snakeBest'),msgEl=document.getElementById('snakeMsg');
+  bestEl.textContent=best;
+  function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+  function placeFood(){do{food={x:(Math.random()*N)|0,y:(Math.random()*N)|0};}while(snake.some(s=>s.x===food.x&&s.y===food.y));}
+  function reset(){snake=[{x:9,y:9},{x:8,y:9},{x:7,y:9}];dir={x:1,y:0};nextDir=dir;score=0;scoreEl.textContent=0;placeFood();alive=true;msgEl.textContent='';}
+  function draw(){
+    ctx.fillStyle=css('--surface-2');ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.fillStyle=css('--accent-2');ctx.fillRect(food.x*S+2,food.y*S+2,S-4,S-4);
+    snake.forEach((s,i)=>{ctx.fillStyle=i===0?css('--accent'):css('--accent-2');ctx.globalAlpha=i===0?1:.75;ctx.fillRect(s.x*S+1,s.y*S+1,S-2,S-2);});
+    ctx.globalAlpha=1;
+  }
+  function step(){
+    dir=nextDir;
+    const head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+    if(head.x<0||head.y<0||head.x>=N||head.y>=N||snake.some(s=>s.x===head.x&&s.y===head.y)){gameOver();return;}
+    snake.unshift(head);
+    if(head.x===food.x&&head.y===food.y){score++;scoreEl.textContent=score;if(score>best){best=score;bestEl.textContent=best;localStorage.setItem('snakeBest',best);}placeFood();}
+    else snake.pop();
+    draw();
+  }
+  function gameOver(){alive=false;clearInterval(loop);loop=null;msgEl.textContent='Game over! Score: '+score+' — druk op Start.';}
+  function start(){reset();draw();if(loop)clearInterval(loop);loop=setInterval(step,110);}
+  document.getElementById('snakeStart').addEventListener('click',start);
+  function turn(x,y){if(snake.length&&(x!==-dir.x||y!==-dir.y)&&!(x===-dir.x&&y===-dir.y)){if((x!==0&&dir.x===0)||(y!==0&&dir.y===0))nextDir={x,y};}}
+  document.addEventListener('keydown',e=>{
+    if(!document.getElementById('panel-snake').classList.contains('active'))return;
+    const k=e.key.toLowerCase();
+    if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)){e.preventDefault();
+      if(k==='arrowup'||k==='w')turn(0,-1);else if(k==='arrowdown'||k==='s')turn(0,1);
+      else if(k==='arrowleft'||k==='a')turn(-1,0);else if(k==='arrowright'||k==='d')turn(1,0);}
+  });
+  let ts=null;
+  cv.addEventListener('touchstart',e=>{ts={x:e.touches[0].clientX,y:e.touches[0].clientY};},{passive:true});
+  cv.addEventListener('touchend',e=>{if(!ts)return;const dx=e.changedTouches[0].clientX-ts.x,dy=e.changedTouches[0].clientY-ts.y;
+    if(Math.abs(dx)>Math.abs(dy))turn(dx>0?1:-1,0);else turn(0,dy>0?1:-1);ts=null;});
+  reset();draw();
+})();
+
+/* ===== PONG ===== */
+(function(){
+  const cv=document.getElementById('pongCanvas'),ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height,PH=64,PW=10,R=7;
+  let py,cy,ball,you,cpu,run=false,raf=null,over=false;
+  const youEl=document.getElementById('pongYou'),cpuEl=document.getElementById('pongCpu'),msgEl=document.getElementById('pongMsg');
+  function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+  function reset(serve){py=H/2-PH/2;cy=H/2-PH/2;ball={x:W/2,y:H/2,vx:(serve||(Math.random()<.5?-1:1))*3.4,vy:(Math.random()*3-1.5)};}
+  function newGame(){you=0;cpu=0;youEl.textContent=0;cpuEl.textContent=0;over=false;msgEl.textContent='';reset();if(!run){run=true;raf=requestAnimationFrame(tick);}}
+  function draw(){
+    ctx.fillStyle=css('--surface-2');ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle=css('--border');ctx.setLineDash([6,8]);ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=css('--accent');ctx.fillRect(8,py,PW,PH);ctx.fillStyle=css('--accent-2');ctx.fillRect(W-8-PW,cy,PW,PH);
+    ctx.beginPath();ctx.fillStyle=css('--ink');ctx.arc(ball.x,ball.y,R,0,Math.PI*2);ctx.fill();
+  }
+  function tick(){
+    if(over){run=false;return;}
+    ball.x+=ball.vx;ball.y+=ball.vy;
+    if(ball.y<R||ball.y>H-R)ball.vy*=-1;
+    // player paddle
+    if(ball.x-R<8+PW&&ball.x>8&&ball.y>py&&ball.y<py+PH&&ball.vx<0){ball.vx*=-1.06;ball.vy+=((ball.y-(py+PH/2))/PH)*4;}
+    // cpu paddle
+    if(ball.x+R>W-8-PW&&ball.x<W-8&&ball.y>cy&&ball.y<cy+PH&&ball.vx>0){ball.vx*=-1.06;ball.vy+=((ball.y-(cy+PH/2))/PH)*4;}
+    const cc=cy+PH/2;cy+=Math.max(-4.2,Math.min(4.2,(ball.y-cc)*.09));cy=Math.max(0,Math.min(H-PH,cy));
+    if(ball.x<0){cpu++;cpuEl.textContent=cpu;score();}
+    else if(ball.x>W){you++;youEl.textContent=you;score();}
+    draw();raf=requestAnimationFrame(tick);
+  }
+  function score(){
+    if(you>=7||cpu>=7){over=true;msgEl.textContent=you>=7?'Je wint! 🎉 Druk op Start om opnieuw te spelen.':'CPU wint 😅 Probeer het nog eens.';draw();return;}
+    reset(ball.x<0?1:-1);
+  }
+  cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();py=(e.clientY-r.top)*(H/r.height)-PH/2;py=Math.max(0,Math.min(H-PH,py));});
+  cv.addEventListener('touchmove',e=>{const r=cv.getBoundingClientRect();py=(e.touches[0].clientY-r.top)*(H/r.height)-PH/2;py=Math.max(0,Math.min(H-PH,py));e.preventDefault();},{passive:false});
+  document.addEventListener('keydown',e=>{
+    if(!document.getElementById('panel-pong').classList.contains('active'))return;
+    const k=e.key.toLowerCase();
+    if(k==='arrowup'||k==='w'){py=Math.max(0,py-22);e.preventDefault();}
+    if(k==='arrowdown'||k==='s'){py=Math.min(H-PH,py+22);e.preventDefault();}
+  });
+  document.getElementById('pongStart').addEventListener('click',newGame);
+  reset();draw();
+})();
+
+/* ===== 2048 ===== */
+(function(){
+  const board=document.getElementById('board2048'),sEl=document.getElementById('s2048'),bEl=document.getElementById('best2048'),msgEl=document.getElementById('msg2048');
+  let grid,score,best=+(localStorage.getItem('best2048')||0);bEl.textContent=best;
+  const cells=[];for(let i=0;i<16;i++){const c=document.createElement('div');c.className='cell';board.appendChild(c);cells.push(c);}
+  function spawn(){const e=[];grid.forEach((v,i)=>{if(!v)e.push(i);});if(!e.length)return;const i=e[(Math.random()*e.length)|0];grid[i]=Math.random()<.9?2:4;return i;}
+  function render(pop){grid.forEach((v,i)=>{const c=cells[i];c.textContent=v||'';c.setAttribute('data-v',v||'');if(pop===i){c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),100);}});sEl.textContent=score;}
+  function reset(){grid=new Array(16).fill(0);score=0;msgEl.textContent='';spawn();spawn();render();}
+  function line(arr){
+    let a=arr.filter(x=>x);
+    for(let i=0;i<a.length-1;i++){if(a[i]===a[i+1]){a[i]*=2;score+=a[i];a.splice(i+1,1);}}
+    while(a.length<4)a.push(0);return a;
+  }
+  function eq(a,b){return a.every((v,i)=>v===b[i]);}
+  function move(dir){
+    const before=grid.slice();
+    let rows=[];
+    for(let r=0;r<4;r++){
+      let idx;
+      if(dir==='left')idx=[r*4,r*4+1,r*4+2,r*4+3];
+      else if(dir==='right')idx=[r*4+3,r*4+2,r*4+1,r*4];
+      else if(dir==='up')idx=[r,r+4,r+8,r+12];
+      else idx=[r+12,r+8,r+4,r];
+      const res=line(idx.map(i=>grid[i]));
+      idx.forEach((i,k)=>grid[i]=res[k]);
+    }
+    if(!eq(before,grid)){const i=spawn();render(i);check();}
+  }
+  function check(){
+    if(grid.includes(2048)){msgEl.textContent='Gewonnen! 🎉 Je hebt 2048 bereikt!';}
+    if(score>best){best=score;bEl.textContent=best;localStorage.setItem('best2048',best);}
+    if(!grid.includes(0)){
+      let movable=false;
+      for(let r=0;r<4;r++)for(let c=0;c<4;c++){const i=r*4+c;if(c<3&&grid[i]===grid[i+1])movable=true;if(r<3&&grid[i]===grid[i+4])movable=true;}
+      if(!movable)msgEl.textContent='Game over! Geen zetten meer — Nieuw spel?';
+    }
+  }
+  document.addEventListener('keydown',e=>{
+    if(!document.getElementById('panel-g2048').classList.contains('active'))return;
+    const k=e.key.toLowerCase();const map={arrowleft:'left',a:'left',arrowright:'right',d:'right',arrowup:'up',w:'up',arrowdown:'down',s:'down'};
+    if(map[k]){e.preventDefault();move(map[k]);}
+  });
+  let ts=null;
+  board.addEventListener('touchstart',e=>{ts={x:e.touches[0].clientX,y:e.touches[0].clientY};},{passive:true});
+  board.addEventListener('touchend',e=>{if(!ts)return;const dx=e.changedTouches[0].clientX-ts.x,dy=e.changedTouches[0].clientY-ts.y;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<24){ts=null;return;}
+    if(Math.abs(dx)>Math.abs(dy))move(dx>0?'right':'left');else move(dy>0?'down':'up');ts=null;});
+  document.getElementById('start2048').addEventListener('click',reset);
+  reset();
+})();
+</script>
+</body></html>

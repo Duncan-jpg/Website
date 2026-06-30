@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scheikunde — Samenvatting</title>
+<meta name="description" content="Samenvatting Scheikunde voor de toetsweek.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>
+  // No-flash theme: apply saved theme before paint
+  (function(){
+    try{
+      var t=localStorage.getItem('theme');
+      if(!t){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+      if(t==='dark') document.documentElement.classList.add('dark');
+    }catch(e){}
+  })();
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left"><a href="../index.html" class="btn-ghost" aria-label="Terug naar menu"><span class="icon">←</span><span class="label">Menu</span></a></div>
+  <div class="topbar-right">
+    <button id="themeToggle" class="btn-ghost" type="button" aria-label="Schakel donker/licht">
+      <span class="icon">🌙</span><span class="label">Dark</span>
+    </button>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <div class="crumb">⚗️ Samenvatting</div>
+    <h1>Scheikunde</h1>
+  </div>
+  <article class="content">
+<div class="wrap">
+  <p class="eyebrow">Toetsweek · Kwartiel 5</p>
+  <h1>Scheikunde samenvatting</h1>
+  <p class="subtitle">Denken in Oplossingen <em>M6 §3.3 t/m §5</em> &middot; Koolstofchemie 2 <em>M5c</em></p>
+
+  <nav class="toc">
+    <a href="#energie">1. Energie</a>
+    <a href="#ionstoffen">2. Ionstoffen</a>
+    <a href="#formules">3. Formules</a>
+    <a href="#naamgeving">4. Naamgeving</a>
+    <a href="#eigenschappen">5. Eigenschappen</a>
+    <a href="#waterstofbrug">6. Waterstofbrug</a>
+    <a href="#reacties">7. Reacties</a>
+    <a href="#condensatie">8. Condensatie</a>
+    <a href="#cheatsheet">★ Cheatsheet</a>
+  </nav>
+
+  <div class="block">
+    <p class="eyebrow">Deel A</p>
+    <h2>Denken in Oplossingen — M6</h2>
+
+    <section id="energie">
+      <p class="eyebrow">§3 — Practicum 3</p>
+      <h2>Energie</h2>
+      <p>Reacties zijn <strong>exotherm</strong> (energie komt vrij) of <strong>endotherm</strong> (energie wordt opgenomen). Verbranding van (bio)brandstoffen is altijd exotherm.</p>
+      <div class="cards two">
+        <div class="card"><h3>Energiebronnen</h3>
+          <ul>
+            <li><strong>Fossiel:</strong> aardolie, aardgas, steenkool — eindig, geven CO₂.</li>
+            <li><strong>Duurzaam:</strong> zon, wind, water, biomassa — onuitputtelijk.</li>
+            <li><strong>Kern:</strong> uranium — geen CO₂, wel radioactief afval.</li>
+          </ul></div>
+        <div class="card"><h3>Rendement &amp; koelwater</h3>
+          <p>In een centrale wordt maar een deel van de chemische energie elektriciteit; de rest is warmte in koelwater. Restwarmte hergebruiken (kassen, stadsverwarming) verhoogt rendement.</p></div>
+      </div>
+      <p><strong>Eenheden:</strong> 1 J = 1 N·m. Stookwaarde in J/g of kJ/mol (BINAS 28). Stookwaarde × massa = vrijgekomen warmte.</p>
+    </section>
+
+    <section id="ionstoffen">
+      <p class="eyebrow">§4 — Practicum 4</p>
+      <h2>Ionstoffen</h2>
+      <p>Een <strong>ionstof</strong> (zout) bestaat uit + en − ionen in een <em>ionrooster</em> met sterke elektrostatische aantrekking.</p>
+      <div class="cards">
+        <div class="card"><h3>Eigenschappen</h3>
+          <ul>
+            <li>Hoog smelt- en kookpunt.</li>
+            <li>Vast: geen geleiding (ionen vast).</li>
+            <li>Opgelost of gesmolten: <strong>wel</strong> geleidend.</li>
+            <li>Vaak goed oplosbaar in water; slecht in apolaire stoffen.</li>
+          </ul></div>
+        <div class="card"><h3>Oplossen</h3>
+          <p>Watermoleculen trekken ionen los en omringen ze (<em>hydratatie</em>): <code>NaCl(s) → Na⁺(aq) + Cl⁻(aq)</code>. Fysisch proces, geen nieuwe stof.</p></div>
+        <div class="card"><h3>Ionen aantonen</h3>
+          <p>Kleur (Cu²⁺ blauw, Fe³⁺ geelbruin) of <em>neerslagreactie</em>: oplossingen mengen, slecht oplosbaar zout slaat neer. Oplosbaarheid → <strong>BINAS 45A</strong>.</p></div>
+      </div>
+    </section>
+
+    <section id="formules">
+      <p class="eyebrow">§5 — Practicum 5</p>
+      <h2>Formules van (ion)stoffen</h2>
+      <p>Totale lading van een ionstof = <strong>0</strong>. Leid de verhoudingsformule af uit de ionladingen (BINAS 66B).</p>
+      <div class="card"><h3>Stappenplan</h3>
+        <ol>
+          <li>Zoek lading + en − ion.</li>
+          <li>Kruis de getallen om: lading wordt index van de ander.</li>
+          <li>Vereenvoudig tot kleinste hele verhouding.</li>
+          <li>Samengestelde ionen (NO₃⁻, SO₄²⁻, NH₄⁺) tussen haakjes bij index ≥ 2.</li>
+        </ol>
+        <p>Voorbeeld: Al³⁺ + O²⁻ → <code>Al₂O₃</code>. Ca²⁺ + NO₃⁻ → <code>Ca(NO₃)₂</code>.</p></div>
+      <div class="card"><h3>Naam ↔ formule</h3>
+        <p>Naam = positief ion + negatief ion. Metalen met meerdere ladingen: Romeinse cijfers (ijzer(III)chloride = FeCl₃). Moleculair: Griekse telwoorden (di-, tri-, tetra-): N₂O = distikstofmonoxide.</p></div>
+    </section>
+  </div>
+
+  <div class="block">
+    <p class="eyebrow">Deel B</p>
+    <h2>Koolstofchemie 2 — M5c</h2>
+
+    <section id="naamgeving">
+      <p class="eyebrow">§13</p>
+      <h2>Naamgeving (IUPAC)</h2>
+      <div class="card"><h3>Vaste regels</h3>
+        <ol>
+          <li><strong>Stam</strong> = langste onvertakte C-keten (meth-, eth-, prop-, but-, pent-, hex-…).</li>
+          <li>Enkele binding → <strong>-aan</strong>; C=C → <strong>-een</strong>; C≡C → <strong>-yn</strong>.</li>
+          <li>H niet benoemen; karakteristieke groepen (Cl, OH, NH₂, COOH) wel.</li>
+          <li>Gelijke groepen → di-, tri-, tetra-.</li>
+          <li>Plaats met cijfer; nummering geeft de <em>laagste</em> cijfers.</li>
+        </ol>
+        <p>Voorbeelden: <code>propaan-1-ol</code>, <code>1,1,3-trichloorbutaan</code>, <code>but-2-een</code>, <code>penta-1,4-dieen</code>.</p></div>
+      <div class="card"><h3>Karakteristieke groepen (BINAS 66D)</h3>
+        <ul>
+          <li><strong>−OH</strong> alcohol | <strong>−COOH</strong> carbonzuur</li>
+          <li><strong>−NH₂</strong> amine | <strong>−C=O</strong> keton/aldehyde</li>
+          <li><strong>−O−</strong> ether | <strong>−COO−</strong> ester</li>
+          <li><strong>−X</strong> (F, Cl, Br, I) halogeen</li>
+        </ul></div>
+    </section>
+
+    <section id="eigenschappen">
+      <p class="eyebrow">§14</p>
+      <h2>Eigenschappen uit formules</h2>
+      <p>De structuurformule verraadt hoe sterk moleculen elkaar aantrekken → smelt-/kookpunt en oplosbaarheid.</p>
+      <div class="card"><h3>Drie molecuulbindingen (zwak → sterk)</h3>
+        <ol>
+          <li><strong>Vanderwaals</strong> — altijd; sterker bij groter molecuul (meer e⁻).</li>
+          <li><strong>Dipool-dipool</strong> — polaire moleculen (C−Cl, C=O).</li>
+          <li><strong>Waterstofbrug</strong> — bij OH, NH of HF; heel sterk.</li>
+        </ol></div>
+      <div class="card"><h3>Trends</h3>
+        <ul>
+          <li>Langere keten → hoger kookpunt.</li>
+          <li>Vertakking → lager kookpunt.</li>
+          <li>OH/NH-groep → veel hoger kookpunt dan vergelijkbaar alkaan.</li>
+        </ul></div>
+    </section>
+
+    <section id="waterstofbrug">
+      <p class="eyebrow">§15</p>
+      <h2>Waterstofbrug &amp; oplosbaarheid</h2>
+      <p>Een <strong>waterstofbrug</strong> ontstaat tussen een H aan O/N/F en een vrij elektronenpaar van O/N/F in een ander molecuul.</p>
+      <div class="card"><h3>Hydrofiel vs hydrofoob</h3>
+        <ul>
+          <li><strong>Hydrofiel</strong>: OH, NH, COOH — lost op in water.</li>
+          <li><strong>Hydrofoob</strong>: alleen C en H — lost op in apolaire vloeistoffen (heptaan).</li>
+          <li><strong>Amfifiel</strong>: hydrofiele kop + hydrofobe staart (zeep, propaan-1-ol).</li>
+        </ul>
+        <p><em>Like dissolves like.</em></p></div>
+      <div class="card"><h3>Water</h3>
+        <p>H-bruggen verklaren hoog kookpunt (100 °C), hoge soortelijke warmte en dat ijs lichter is dan vloeibaar water (open kristalstructuur).</p></div>
+    </section>
+
+    <section id="reacties">
+      <p class="eyebrow">§16 — §17</p>
+      <h2>Reactiemogelijkheden</h2>
+      <div class="cards two">
+        <div class="card"><h3>Verbranding</h3><p>Volledig: KW + O₂ → CO₂ + H₂O. Onvolledig: ook CO of C (roet).</p></div>
+        <div class="card"><h3>Additie</h3><p>Bij <strong>onverzadigde</strong> stoffen (C=C). Dubbele binding breekt open, twee atomen erbij. Aantonen: <em>broomwater ontkleurt</em>. <code>C₂H₄ + Br₂ → C₂H₄Br₂</code>.</p></div>
+        <div class="card"><h3>Substitutie</h3><p>Bij verzadigde stoffen. Eén atoom wordt vervangen. <code>CH₄ + Cl₂ → CH₃Cl + HCl</code>.</p></div>
+        <div class="card"><h3>Additiepolymerisatie</h3><p>Monomeren met C=C koppelen tot lange keten (polyetheen, PVC). Geen bijproduct.</p></div>
+      </div>
+    </section>
+
+    <section id="condensatie">
+      <p class="eyebrow">§18</p>
+      <h2>Condensatie &amp; hydrolyse</h2>
+      <div class="card"><h3>Condensatie</h3>
+        <p>Twee moleculen koppelen onder afsplitsing van een klein molecuul (meestal H₂O).</p>
+        <ul>
+          <li><strong>Verestering:</strong> carbonzuur + alcohol ⇌ ester + water.</li>
+          <li><strong>Amidevorming:</strong> carbonzuur + amine ⇌ amide + water.</li>
+          <li><strong>Condensatiepolymerisatie:</strong> monomeren met twee reactieve groepen → polyester/polyamide (nylon, PET) + water.</li>
+        </ul></div>
+      <div class="card"><h3>Hydrolyse</h3>
+        <p>Omgekeerd: water splitst ester/amide weer in oorspronkelijke delen. Evenwicht: gebruik <code>⇌</code>.</p></div>
+      <div class="card"><h3>Bio-toepassing</h3>
+        <p>Triglyceriden = tri-esters van glycerol + vetzuren. Hydrolyse + omestering met methanol → <strong>biodiesel</strong> (methyloleaat). KOH als katalysator. Polair (glycerol/methanol/water) en apolair (biodiesel) scheiden zich in twee lagen.</p></div>
+    </section>
+  </div>
+
+  <div class="cheat" id="cheatsheet">
+    <p class="eyebrow">★ Cheatsheet</p>
+    <h2>Snel checken vóór de toets</h2>
+    <div class="cards two">
+      <div class="card"><h3>BINAS-tabellen</h3>
+        <ul>
+          <li><strong>28</strong> — verbrandingswarmten/stookwaarden</li>
+          <li><strong>45A</strong> — oplosbaarheid zouten</li>
+          <li><strong>66B</strong> — ionen &amp; ladingen</li>
+          <li><strong>66C/66D</strong> — stamnamen &amp; groepen</li>
+          <li><strong>67</strong> — structuurformules organisch</li>
+        </ul></div>
+      <div class="card"><h3>Reactietype herkennen</h3>
+        <ul>
+          <li>C=C aanwezig? → <strong>additie</strong> of additiepolymerisatie.</li>
+          <li>Enkelvoudig + halogeen? → <strong>substitutie</strong>.</li>
+          <li>Water vrij + OH/COOH/NH₂? → <strong>condensatie</strong>.</li>
+          <li>Ester/amide + water → splitsing? → <strong>hydrolyse</strong>.</li>
+          <li>Ionen in water + neerslag? → <strong>neerslagreactie</strong>.</li>
+        </ul></div>
+      <div class="card"><h3>Smelt-/kookpunt voorspellen</h3>
+        <ol>
+          <li>Ionstof? → heel hoog.</li>
+          <li>H-bruggen (OH/NH)? → hoog.</li>
+          <li>Polair? → middel.</li>
+          <li>Apolair? → laag, neemt toe met ketenlengte.</li>
+        </ol></div>
+      <div class="card"><h3>Oplosbaarheid</h3>
+        <p>Polair lost op in polair, apolair in apolair. Een molecuul met max. 3–4 C-atomen + OH/NH₂/COOH is meestal goed in water oplosbaar.</p></div>
+    </div>
+  </div>
+
+  <footer>Succes met leren — herhaal de cheatsheet 1× per dag tot de toets.</footer>
+</div>
+  </article>
+</main>
+<footer class="site">© Schoolsamenvattingen</footer>
+<script src="../script.js"></script>
+</body></html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wiskunde B — Samenvatting</title>
+<meta name="description" content="Samenvatting Wiskunde B voor toetsweek 5: H5 §3–5, H6, H8 §1–2.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>
+  // No-flash theme: apply saved theme before paint
+  (function(){
+    try{
+      var t=localStorage.getItem('theme');
+      if(!t){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+      if(t==='dark') document.documentElement.classList.add('dark');
+    }catch(e){}
+  })();
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left"><a href="../index.html" class="btn-ghost" aria-label="Terug naar menu"><span class="icon">←</span><span class="label">Menu</span></a></div>
+  <div class="topbar-right">
+    <button id="themeToggle" class="btn-ghost" type="button" aria-label="Schakel donker/licht">
+      <span class="icon">🌙</span><span class="label">Dark</span>
+    </button>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <div class="crumb">📐 Samenvatting</div>
+    <h1>Wiskunde B</h1>
+  </div>
+  <article class="content">
+
+<h1>Wiskunde B – Samenvatting H5, H6, H8</h1>
+<p><span class="tag">4 VWO</span> Toetsstof: H5 §3–5, H6 volledig, H8 §1–2.</p>
+
+<div class="toc"><strong>Inhoud:</strong>
+<a href="#h53">5.3 Machten</a>
+<a href="#h54">5.4 Exp. functies</a>
+<a href="#h55">5.5 Logaritmen</a>
+<a href="#h61">6.1 Toppen & buigpunten</a>
+<a href="#h62">6.2 Afgeleide machten</a>
+<a href="#h63">6.3 Kettingregel</a>
+<a href="#h64">6.4 Raaklijnen</a>
+<a href="#h81">8.1 Eenheidscirkel</a>
+<a href="#h82">8.2 Sinusoïden</a>
+</div>
+
+<h2 id="h53">Hoofdstuk 5 – §5.3 Machten met negatieve en gebroken exponenten</h2>
+
+<h3>Rekenregels</h3>
+<ul>
+<li><code>a^p · a^q = a^(p+q)</code>, &nbsp; <code>a^p / a^q = a^(p−q)</code></li>
+<li><code>(a^p)^q = a^(p·q)</code>, &nbsp; <code>(ab)^p = a^p · b^p</code></li>
+<li><code>a^0 = 1</code> (mits a ≠ 0)</li>
+<li><b>Negatief:</b> <code>a^(−n) = 1 / a^n</code></li>
+<li><b>Gebroken:</b> <code>x^(1/n) = ⁿ√x</code>, &nbsp; <code>x^(p/q) = ᵠ√(x^p)</code></li>
+</ul>
+
+<h3>Vergelijkingen met gebroken exponenten</h3>
+<p>Verhef beide leden tot de macht <code>q/p</code> (mits x ≥ 0). Voorbeeld: <code>x^(2/3) = 4 ⇒ x = 4^(3/2) = 8</code>.</p>
+
+<h3>Evenredig & omgekeerd evenredig</h3>
+<ul>
+<li>y evenredig met x^n: <code>y = b · x^n</code></li>
+<li>y omgekeerd evenredig met x^n: <code>y = b / x^n = b · x^(−n)</code></li>
+<li>Bepaal b door één gegeven punt in te vullen.</li>
+</ul>
+
+<h2 id="h54">§5.4 Exponentiële functies</h2>
+<ul>
+<li>Vorm <code>f(x) = b · g^x</code> met g &gt; 0, g ≠ 1.</li>
+<li>g &gt; 1: groei. &nbsp; 0 &lt; g &lt; 1: afname. Asymptoot y = 0, grafiek door (0, b).</li>
+<li>Herleiden: <code>g^(x+p) = g^p · g^x</code>, &nbsp; <code>g^(kx) = (g^k)^x</code>.</li>
+</ul>
+
+<h3>Substitutietruc</h3>
+<p>Bij <code>3^(2x) − 12·3^x + 27 = 0</code>: stel <code>u = 3^x</code> ⇒ <code>u² − 12u + 27 = 0</code> ⇒ <code>u = 3 ∨ u = 9</code> ⇒ <code>x = 1 ∨ x = 2</code>. Schrijf eerst alles met hetzelfde grondtal (<code>4^x = (2^x)²</code>).</p>
+
+<h2 id="h55">§5.5 Logaritmen</h2>
+<ul>
+<li><b>Definitie:</b> <code>ᵍlog(a) = x ⇔ g^x = a</code> &nbsp;(g &gt; 0, g ≠ 1, a &gt; 0)</li>
+<li><code>ᵍlog(1) = 0</code>, &nbsp; <code>ᵍlog(g) = 1</code>, &nbsp; <code>ᵍlog(g^n) = n</code></li>
+</ul>
+
+<h3>Rekenregels</h3>
+<ul>
+<li><code>ᵍlog(a·b) = ᵍlog a + ᵍlog b</code></li>
+<li><code>ᵍlog(a/b) = ᵍlog a − ᵍlog b</code></li>
+<li><code>ᵍlog(a^p) = p · ᵍlog a</code></li>
+<li><b>Basisverandering (GR):</b> <code>ᵍlog a = log a / log g</code></li>
+</ul>
+
+<h3>Grafiek y = ᵍlog(x)</h3>
+<p>Inverse van <code>y = g^x</code>; spiegeling in <code>y = x</code>. Domein <code>x &gt; 0</code>, verticale asymptoot x = 0, door (1, 0) en (g, 1). g &gt; 1 stijgend, 0 &lt; g &lt; 1 dalend.</p>
+
+<div class="card"><b>Exact rekenen:</b> <code>²log(64√2) = ²log(2^6 · 2^½) = 6½</code>.</div>
+
+<h2 id="h61">Hoofdstuk 6 – §6.1 Toppen en buigpunten</h2>
+
+<h3>Differentiatieregels</h3>
+<table>
+<tr><th>Functie</th><th>Afgeleide</th></tr>
+<tr><td><code>c</code></td><td><code>0</code></td></tr>
+<tr><td><code>x^n</code></td><td><code>n · x^(n−1)</code></td></tr>
+<tr><td><code>c · g(x)</code></td><td><code>c · g'(x)</code></td></tr>
+<tr><td><code>f(x) + g(x)</code> <i>somregel</i></td><td><code>f'(x) + g'(x)</code></td></tr>
+<tr><td><code>f · g</code> <i>productregel</i></td><td><code>f' · g + f · g'</code></td></tr>
+<tr><td><code>t / n</code> <i>quotiëntregel</i></td><td><code>(n·t' − t·n') / n²</code></td></tr>
+</table>
+
+<h3>Werkschema – extreme waarden algebraïsch</h3>
+<ol>
+<li>Bereken <code>f'(x)</code>.</li>
+<li>Los <code>f'(x) = 0</code> op.</li>
+<li>Bepaal via tekenverloop of grafiek: max of min.</li>
+<li>Bereken y-coördinaat: <i>max. is f(…) = …</i> of <i>min. is f(…) = …</i></li>
+</ol>
+
+<div class="card"><b>Let op:</b> <code>f'(x) = 0</code> hoeft géén top te zijn — kan ook horizontale buigraaklijn zijn (bv. <code>f(x) = x³</code> in x = 0).</div>
+
+<h3>Aantonen via tekenverloop</h3>
+<ul>
+<li><code>f'</code> wisselt + → − : maximum.</li>
+<li><code>f'</code> wisselt − → + : minimum.</li>
+<li>Geen wisseling: geen extremum.</li>
+</ul>
+
+<h3>Buigpunten & tweede afgeleide</h3>
+<ul>
+<li>Buigpunt: <code>f''(x) = 0</code> met tekenwisseling van f''.</li>
+<li><code>f'' &gt; 0</code> ⇒ grafiek hol. <code>f'' &lt; 0</code> ⇒ grafiek bol.</li>
+<li>In top: <code>f'' &lt; 0</code> ⇒ max, <code>f'' &gt; 0</code> ⇒ min.</li>
+</ul>
+
+<h2 id="h62">§6.2 De afgeleide van machtsfuncties</h2>
+<p>De regel <code>(x^n)' = n · x^(n−1)</code> geldt voor <b>alle reële n</b> (ook negatief en gebroken). Herschrijf eerst naar één macht van x.</p>
+<table>
+<tr><th>f(x)</th><th>Herschreven</th><th>f'(x)</th></tr>
+<tr><td><code>1/x</code></td><td><code>x^(−1)</code></td><td><code>−x^(−2) = −1/x²</code></td></tr>
+<tr><td><code>1/x³</code></td><td><code>x^(−3)</code></td><td><code>−3x^(−4)</code></td></tr>
+<tr><td><code>√x</code></td><td><code>x^(½)</code></td><td><code>½ x^(−½) = 1/(2√x)</code></td></tr>
+<tr><td><code>³√x</code></td><td><code>x^(1/3)</code></td><td><code>⅓ x^(−2/3)</code></td></tr>
+<tr><td><code>x·√x</code></td><td><code>x^(3/2)</code></td><td><code>1½ · x^(½)</code></td></tr>
+</table>
+
+<h2 id="h63">§6.3 De kettingregel</h2>
+<p><b>Kettingregel:</b> als <code>y = f(u)</code> en <code>u = g(x)</code>, dan <code>dy/dx = dy/du · du/dx</code>, oftewel <code>[f(g(x))]' = f'(g(x)) · g'(x)</code>.</p>
+<table>
+<tr><th>Functie</th><th>Afgeleide</th></tr>
+<tr><td><code>(g(x))^n</code></td><td><code>n·(g(x))^(n−1) · g'(x)</code></td></tr>
+<tr><td><code>√(g(x))</code></td><td><code>g'(x) / (2√g(x))</code></td></tr>
+<tr><td><code>1/(g(x))^n</code></td><td><code>−n·(g(x))^(−n−1) · g'(x)</code></td></tr>
+</table>
+<p><i>Voorbeeld:</i> <code>f(x) = (x² − 3x)³ ⇒ f'(x) = 3(x² − 3x)²·(2x − 3)</code>. Combineer vrij met product-/quotiëntregel.</p>
+
+<h2 id="h64">§6.4 Raaklijnen, toppen, raken & loodrecht snijden</h2>
+
+<h3>Raaklijn opstellen</h3>
+<p>Raaklijn aan grafiek van f in punt A(a, f(a)):</p>
+<div class="card" style="text-align:center"><code>k: y = f'(a) · (x − a) + f(a)</code></div>
+
+<h3>Rakende grafieken</h3>
+<p>Grafieken van f en g raken elkaar in <code>x = a</code> als:</p>
+<ul>
+<li><code>f(a) = g(a)</code> &nbsp;(zelfde punt)</li>
+<li><code>f'(a) = g'(a)</code> &nbsp;(zelfde helling)</li>
+</ul>
+
+<h3>Loodrecht snijdende grafieken</h3>
+<ul>
+<li><code>f(a) = g(a)</code> &nbsp;(snijden elkaar)</li>
+<li><code>f'(a) · g'(a) = −1</code></li>
+</ul>
+
+<h2 id="h81">Hoofdstuk 8 – §8.1 De eenheidscirkel en radialen</h2>
+
+<h3>Definities op de eenheidscirkel</h3>
+<p>Cirkel met middelpunt O(0,0) en straal 1; punt P ontstaat door vanaf (1,0) tegen de klok in over hoek α te draaien.</p>
+<ul>
+<li><code>x_P = cos α</code>, &nbsp; <code>y_P = sin α</code></li>
+<li><code>tan α = sin α / cos α</code></li>
+<li><b>Grondformule:</b> <code>sin²α + cos²α = 1</code></li>
+</ul>
+
+<h3>Radialen</h3>
+<p>1 rad = hoek bij booglengte 1 op de eenheidscirkel. Volle cirkel = <code>2π rad = 360°</code>.</p>
+<div class="card"><b>Omrekenen:</b> graden → rad: ×π/180 &nbsp;|&nbsp; rad → graden: ×180/π</div>
+<table>
+<tr><th>graden</th><td>0°</td><td>30°</td><td>45°</td><td>60°</td><td>90°</td><td>180°</td><td>270°</td><td>360°</td></tr>
+<tr><th>rad</th><td>0</td><td>π/6</td><td>π/4</td><td>π/3</td><td>π/2</td><td>π</td><td>1½π</td><td>2π</td></tr>
+</table>
+
+<h3>Exacte-waardencirkel</h3>
+<table>
+<tr><th>α</th><td>0</td><td>π/6</td><td>π/4</td><td>π/3</td><td>π/2</td></tr>
+<tr><th>sin</th><td>0</td><td>½</td><td>½√2</td><td>½√3</td><td>1</td></tr>
+<tr><th>cos</th><td>1</td><td>½√3</td><td>½√2</td><td>½</td><td>0</td></tr>
+<tr><th>tan</th><td>0</td><td>⅓√3</td><td>1</td><td>√3</td><td>—</td></tr>
+</table>
+
+<h3>Symmetrieregels</h3>
+<ul>
+<li><code>sin(−α) = −sin α</code>, &nbsp; <code>cos(−α) = cos α</code></li>
+<li><code>sin(π − α) = sin α</code>, &nbsp; <code>cos(π − α) = −cos α</code></li>
+<li><code>sin(α + π) = −sin α</code>, &nbsp; <code>cos(α + π) = −cos α</code></li>
+<li><b>Periodiciteit:</b> <code>sin(α + 2π) = sin α</code>, &nbsp; <code>cos(α + 2π) = cos α</code></li>
+</ul>
+
+<h2 id="h82">§8.2 Sinusoïden</h2>
+
+<h3>Standaardgrafieken</h3>
+<ul>
+<li><code>f(x) = sin x</code>: periode 2π, amplitude 1, evenwichtsstand y = 0, nulpunten x = k·π, beginpunt (0, 0).</li>
+<li><code>g(x) = cos x</code>: periode 2π, amplitude 1, beginpunt (0, 1) (top).</li>
+<li>Verband: <code>cos x = sin(x + ½π)</code>.</li>
+</ul>
+
+<h3>Algemene sinusoïde</h3>
+<div class="card" style="text-align:center;font-size:1.05rem"><code>y = d + a · sin(b(x − c))</code></div>
+<table>
+<tr><th>Parameter</th><th>Betekenis</th></tr>
+<tr><td><code>|a|</code></td><td>amplitude (vermenigvuldiging t.o.v. x-as)</td></tr>
+<tr><td><code>d</code></td><td>evenwichtsstand (verticale translatie)</td></tr>
+<tr><td><code>b</code></td><td>periode = <code>2π / b</code></td></tr>
+<tr><td><code>c</code></td><td>horizontale translatie; beginpunt = (c, d)</td></tr>
+</table>
+<p>Max-waarde = <code>d + |a|</code>, min-waarde = <code>d − |a|</code>.</p>
+
+<h3>Werkschema – transformaties herkennen</h3>
+<ol>
+<li>Schrijf in de vorm <code>d + a·sin(b(x − c))</code> — haal b binnen de haakjes.</li>
+<li>Lees af: amplitude |a|, evenwichtsstand d, periode 2π/b, beginpunt (c, d).</li>
+</ol>
+<p><i>Voorbeeld:</i> <code>f(x) = ½ + 3·sin(2(x − ⅓π))</code> → amplitude 3, evenwichtsstand ½, periode <code>2π/2 = π</code>, beginpunt <code>(⅓π, ½)</code>.</p>
+
+<h3>Belangrijke vaardigheden / valkuilen</h3>
+<div class="card">
+<ul>
+<li>Reken altijd eerst breuken en wortels naar machten van x voor je differentieert.</li>
+<li><code>f'(x) = 0</code> ≠ automatisch top — gebruik tekenverloop of f''.</li>
+<li>Bij rakende grafieken: twéé voorwaarden (f = g én f' = g').</li>
+<li>Bij sinusoïde: bepaal eerst evenwichtsstand en amplitude, daarna periode en beginpunt.</li>
+<li>Reken met exacte waarden (π, √2, √3) waar mogelijk; check 'Bereken' vs. 'Bereken exact'.</li>
+</ul></div>
+
+  </article>
+</main>
+<footer class="site">© Schoolsamenvattingen</footer>
+<script src="../script.js"></script>
+</body></html>

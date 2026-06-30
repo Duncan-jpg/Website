@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schoolsamenvattingen — Kies een vak</title>
+<meta name="description" content="Overzicht van alle schoolsamenvattingen: kies een vak om de samenvatting te bekijken.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  // No-flash theme: apply saved theme before paint
+  (function(){
+    try{
+      var t=localStorage.getItem('theme');
+      if(!t){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+      if(t==='dark') document.documentElement.classList.add('dark');
+    }catch(e){}
+  })();
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left"><a href="index.html" class="brand" style="text-decoration:none">Samenvattingen<span class="dot">.</span></a></div>
+  <div class="topbar-right">
+    <button id="themeToggle" class="btn-ghost" type="button" aria-label="Schakel donker/licht">
+      <span class="icon">🌙</span><span class="label">Dark</span>
+    </button>
+  </div>
+</header>
+
+<main class="home">
+  <section class="hero">
+    <p class="eyebrow">Toetsweek · 4 VWO</p>
+    <h1 class="title">Kies je samenvatting</h1>
+    <p id="quote" class="quote">"…"</p>
+  </section>
+  <section class="grid" aria-label="Vakken">
+    <a class="subject" href="vakken/latijn.html">
+      <div class="emoji" aria-hidden="true">📜</div>
+      <div>
+        <div class="name">Latijn</div>
+        <div class="cta">Open samenvatting →</div>
+      </div>
+    </a>
+    <a class="subject" href="vakken/scheikunde.html">
+      <div class="emoji" aria-hidden="true">⚗️</div>
+      <div>
+        <div class="name">Scheikunde</div>
+        <div class="cta">Open samenvatting →</div>
+      </div>
+    </a>
+    <a class="subject" href="vakken/natuurkunde.html">
+      <div class="emoji" aria-hidden="true">⚛️</div>
+      <div>
+        <div class="name">Natuurkunde</div>
+        <div class="cta">Open samenvatting →</div>
+      </div>
+    </a>
+    <a class="subject" href="vakken/maatschappijleer.html">
+      <div class="emoji" aria-hidden="true">🏛️</div>
+      <div>
+        <div class="name">Maatschappijleer</div>
+        <div class="cta">Open samenvatting →</div>
+      </div>
+    </a>
+    <a class="subject" href="vakken/wiskunde-b.html">
+      <div class="emoji" aria-hidden="true">📐</div>
+      <div>
+        <div class="name">Wiskunde B</div>
+        <div class="cta">Open samenvatting →</div>
+      </div>
+    </a>
+    <a class="subject" href="vakken/geschiedenis.html">
+      <div class="emoji" aria-hidden="true">🏯</div>
+      <div>
+        <div class="name">Geschiedenis</div>
+        <div class="cta">Open samenvatting →</div>
+      </div>
+    </a>
+    <a class="subject" href="vakken/engels.html">
+      <div class="emoji" aria-hidden="true">📖</div>
+      <div>
+        <div class="name">Engels</div>
+        <div class="cta">Open samenvatting →</div>
+      </div>
+    </a>
+    <a class="subject" href="vakken/biologie.html">
+      <div class="emoji" aria-hidden="true">🧬</div>
+      <div>
+        <div class="name">Biologie</div>
+        <div class="cta">Open samenvatting →</div>
+      </div>
+    </a>
+    <a class="subject" href="vakken/nederlands.html">
+      <div class="emoji" aria-hidden="true">🪶</div>
+      <div>
+        <div class="name">Nederlands</div>
+        <div class="cta">Open samenvatting →</div>
+      </div>
+    </a>
+  </section>
+</main>
+<footer class="site">© Schoolsamenvattingen · gemaakt met veel koffie ☕</footer>
+<a href="games.html" id="breakBtn" class="break-btn" aria-label="Even pauze — speel een spelletje" title="Psst… even pauze?">🤫</a>
+<script src="script.js"></script>
+</body></html>
